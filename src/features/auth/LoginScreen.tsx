@@ -71,6 +71,7 @@ export default function LoginScreen({ navigation }: Props) {
       <TextInput
         style={[
           styles.input,
+          typography.body,
           {
             backgroundColor: colors.surfaceElevated,
             color: colors.textPrimary,
@@ -110,6 +111,7 @@ export default function LoginScreen({ navigation }: Props) {
       <TextInput
         style={[
           styles.input,
+          typography.body,
           {
             backgroundColor: colors.surfaceElevated,
             color: colors.textPrimary,

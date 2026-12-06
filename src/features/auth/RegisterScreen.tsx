@@ -83,6 +83,7 @@ export default function RegisterScreen({ navigation }: Props) {
       <TextInput
         style={[
           styles.input,
+          typography.body,
           {
             backgroundColor: colors.surfaceElevated,
             color: colors.textPrimary,
@@ -109,6 +110,7 @@ export default function RegisterScreen({ navigation }: Props) {
       <TextInput
         style={[
           styles.input,
+          typography.body,
           {
             backgroundColor: colors.surfaceElevated,
             color: colors.textPrimary,
@@ -138,6 +140,7 @@ export default function RegisterScreen({ navigation }: Props) {
       <TextInput
         style={[
           styles.input,
+          typography.body,
           {
             backgroundColor: colors.surfaceElevated,
             color: colors.textPrimary,
@@ -165,6 +168,7 @@ export default function RegisterScreen({ navigation }: Props) {
       <TextInput
         style={[
           styles.input,
+          typography.body,
           {
             backgroundColor: colors.surfaceElevated,
             color: colors.textPrimary,
