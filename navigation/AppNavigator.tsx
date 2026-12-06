@@ -5,6 +5,7 @@ import React from 'react';
     import { createNativeStackNavigator } from '@react-navigation/native-stack';
     import { RootStackParamList, TabParamList } from './types';
     import SettingsScreen from '../src/features/settings/SettingsScreen';
+    import { HomeScreen } from '../src/features/home/HomeScreen';
     import LoginScreen from '../src/features/auth/LoginScreen';
     import RegisterScreen from '../src/features/auth/RegisterScreen';
 
@@ -19,7 +20,6 @@ import React from 'react';
       );
     }
 
-    const HomeScreen = () => <PlaceholderScreen title="Home Screen" />;
     const DatabaseScreen = () => <PlaceholderScreen title="Database Screen" />;
     const TeambuilderScreen = () => <PlaceholderScreen title="Teambuilder Screen" />;
     const IDDetailsScreen = () => <PlaceholderScreen title="ID Details Screen" />;

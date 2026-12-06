@@ -7,15 +7,17 @@ interface CardProps extends ViewProps {
 }
 
 export function Card({ shadow = false, style, children, ...rest }: CardProps) {
-  const { colors, isDark } = useTheme();
+  const { colors, isDark, spacing, radius } = useTheme();
 
   const cardStyle = [
     styles.base,
     {
       backgroundColor: shadow ? colors.surfaceElevated : colors.surface,
       borderColor: colors.border,
+      borderRadius: radius.md,
+      padding: spacing.md,
     },
-    shadow && !isDark && styles.lightShadow,
+    shadow && !isDark ? [styles.lightShadow, { shadowColor: colors.shadow }] : undefined,
     style,
   ];
 
@@ -29,11 +31,8 @@ export function Card({ shadow = false, style, children, ...rest }: CardProps) {
 const styles = StyleSheet.create({
   base: {
     borderWidth: 1,
-    borderRadius: 8,
-    padding: 14,
   },
   lightShadow: {
-    shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
     shadowRadius: 6,

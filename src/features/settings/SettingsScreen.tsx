@@ -1,48 +1,106 @@
 import React, { useState } from 'react';
 import { View, Text, Switch, Pressable, StyleSheet } from 'react-native';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function SettingsScreen() {
-    const [language, setLanguage] = useState<'pt' | 'en'>('pt');
-    const [darkMode, setDarkMode] = useState(true);
-    const [notifications, setNotifications] = useState(true);
+  const {
+    colors,
+    typography,
+    spacing,
+    radius,
+    isDark,
+    toggleTheme,
+  } = useTheme();
+  const [language, setLanguage] = useState<'pt' | 'en'>('pt');
+  const [notifications, setNotifications] = useState(true);
 
-    return (
-        <View style={[styles.container, darkMode ? styles.dark : styles.light]}>
-        <Text style={[styles.title, darkMode ? styles.textLight : styles.textDark]}>
-            {language === 'pt' ? 'Configurações' : 'Settings'}
+  const isPt = language === 'pt';
+
+  return (
+    <View
+      style={[
+        styles.container,
+        {
+          backgroundColor: colors.background,
+          padding: spacing.xl,
+          gap: spacing.xl,
+        },
+      ]}
+    >
+      <Text style={[typography.screenTitle, { color: colors.textPrimary }]}>
+        {isPt ? 'Configurações' : 'Settings'}
+      </Text>
+
+      <View style={styles.row}>
+        <Text style={[typography.body, { color: colors.textPrimary }]}>
+          {isPt ? 'Idioma' : 'Language'}
         </Text>
-        <View style={styles.row}>
-        <Text style={darkMode ? styles.textLight : styles.textDark}>
-          {language === 'pt' ? 'Idioma' : 'Language'}
-        </Text>
-        <View style={styles.langButtons}>
+        <View style={[styles.buttons, { gap: spacing.sm }]}>
           <Pressable
             onPress={() => setLanguage('pt')}
-            style={[styles.langButton, language === 'pt' && styles.langButtonActive]}
+            style={[
+              styles.button,
+              {
+                borderRadius: radius.sm,
+                paddingVertical: spacing.xs,
+                paddingHorizontal: spacing.lg,
+                backgroundColor: isPt ? colors.primary : colors.surfaceElevated,
+              },
+            ]}
           >
-            <Text style={styles.langText}>PT</Text>
+            <Text
+              style={[
+                typography.caption,
+                { color: isPt ? colors.onPrimary : colors.textPrimary },
+              ]}
+            >
+              PT
+            </Text>
           </Pressable>
           <Pressable
             onPress={() => setLanguage('en')}
-            style={[styles.langButton, language === 'en' && styles.langButtonActive]}
+            style={[
+              styles.button,
+              {
+                borderRadius: radius.sm,
+                paddingVertical: spacing.xs,
+                paddingHorizontal: spacing.lg,
+                backgroundColor: !isPt ? colors.primary : colors.surfaceElevated,
+              },
+            ]}
           >
-            <Text style={styles.langText}>EN</Text>
+            <Text
+              style={[
+                typography.caption,
+                { color: !isPt ? colors.onPrimary : colors.textPrimary },
+              ]}
+            >
+              EN
+            </Text>
           </Pressable>
         </View>
       </View>
 
       <View style={styles.row}>
-        <Text style={darkMode ? styles.textLight : styles.textDark}>
-          {language === 'pt' ? 'Modo escuro' : 'Dark mode'}
+        <Text style={[typography.body, { color: colors.textPrimary }]}>
+          {isPt ? 'Modo escuro' : 'Dark mode'}
         </Text>
-        <Switch value={darkMode} onValueChange={setDarkMode} />
+        <Switch
+          value={isDark}
+          onValueChange={toggleTheme}
+          trackColor={{ true: colors.primary, false: colors.surfaceHighlight }}
+        />
       </View>
 
       <View style={styles.row}>
-        <Text style={darkMode ? styles.textLight : styles.textDark}>
-          {language === 'pt' ? 'Notificações' : 'Notifications'}
+        <Text style={[typography.body, { color: colors.textPrimary }]}>
+          {isPt ? 'Notificações' : 'Notifications'}
         </Text>
-        <Switch value={notifications} onValueChange={setNotifications} />
+        <Switch
+          value={notifications}
+          onValueChange={setNotifications}
+          trackColor={{ true: colors.primary, false: colors.surfaceHighlight }}
+        />
       </View>
     </View>
   );
@@ -51,47 +109,18 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
-    gap: 24,
-  },
-  dark: {
-    backgroundColor: '#121212',
-  },
-  light: {
-    backgroundColor: '#FFFFFF',
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
   },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  textLight: {
-    color: '#F5F5F5',
-    fontSize: 16,
-  },
-  textDark: {
-    color: '#121212',
-    fontSize: 16,
-  },
-  langButtons: {
+  buttons: {
     flexDirection: 'row',
-    gap: 8,
+    alignItems: 'center',
   },
-  langButton: {
-    paddingVertical: 6,
-    paddingHorizontal: 16,
-    borderRadius: 8,
-    backgroundColor: '#333333',
-  },
-  langButtonActive: {
-    backgroundColor: '#C8102E',
-  },
-  langText: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
+  button: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
