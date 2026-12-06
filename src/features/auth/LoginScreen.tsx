@@ -24,7 +24,7 @@ export default function LoginScreen({ navigation }: Props) {
     if (!email.trim()) {
       nextErrors.email = "Email is required";
     } else if (!isValidEmail(email)) {
-      nextErrors.email = "Email format is nvalid";
+      nextErrors.email = "Email format is invalid";
     }
 
     if (!password.trim()) {
