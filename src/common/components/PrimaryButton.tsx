@@ -7,15 +7,24 @@ interface PrimaryButtonProps extends TouchableOpacityProps {
 }
 
 export function PrimaryButton({ label, style, ...rest }: PrimaryButtonProps) {
-  const { colors, typography } = useTheme();
+  const { colors, typography, spacing, radius } = useTheme();
 
   return (
     <TouchableOpacity
       activeOpacity={0.8}
-      style={[styles.button, { backgroundColor: colors.primary }, style]}
+      style={[
+        styles.button,
+        {
+          backgroundColor: colors.primary,
+          borderRadius: radius.md,
+          paddingHorizontal: spacing.lg,
+          paddingVertical: spacing.md,
+        },
+        style,
+      ]}
       {...rest}
     >
-      <Text style={[typography.cardTitle, styles.label]}>
+      <Text style={[typography.cardTitle, styles.label, { color: colors.onPrimary }]}>
         {label}
       </Text>
     </TouchableOpacity>
@@ -24,14 +33,10 @@ export function PrimaryButton({ label, style, ...rest }: PrimaryButtonProps) {
 
 const styles = StyleSheet.create({
   button: {
-    height: 46,
-    borderRadius: 6,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingHorizontal: 16,
   },
   label: {
-    color: '#FFFFFF',
     textTransform: 'uppercase',
     letterSpacing: 1,
   },

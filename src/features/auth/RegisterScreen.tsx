@@ -1,8 +1,10 @@
-import React, { useState, } from 'react';
+import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../../navigation/types';
 import { isValidEmail } from '../../common/utils/validation';
+import { useTheme } from '../../context/ThemeContext';
+import { PrimaryButton } from '../../common/components/PrimaryButton';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Register'>;
 type Errors = {
@@ -13,6 +15,7 @@ type Errors = {
 };
 
 export default function RegisterScreen({ navigation }: Props) {
+  const { colors, typography, spacing, radius } = useTheme();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -55,58 +58,153 @@ export default function RegisterScreen({ navigation }: Props) {
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Create account</Text>
+    <View
+      style={[
+        styles.container,
+        {
+          backgroundColor: colors.background,
+          padding: spacing.xl,
+          gap: spacing.sm,
+        },
+      ]}
+    >
+      <Text
+        style={[
+          typography.screenTitle,
+          { color: colors.textPrimary, marginBottom: spacing.lg },
+        ]}
+      >
+        Create account
+      </Text>
 
-      <Text style={styles.label}>Name</Text>
+      <Text style={[typography.body, { color: colors.textSecondary, marginTop: spacing.md }]}>
+        Name
+      </Text>
       <TextInput
-        style={styles.input}
+        style={[
+          styles.input,
+          typography.body,
+          {
+            backgroundColor: colors.surfaceElevated,
+            color: colors.textPrimary,
+            borderRadius: radius.md,
+            paddingHorizontal: spacing.md,
+            paddingVertical: spacing.md,
+            borderColor: colors.border,
+          },
+        ]}
         value={name}
         onChangeText={setName}
         placeholder="Your name"
+        placeholderTextColor={colors.textMuted}
       />
-      {errors.name && <Text style={styles.error}>{errors.name}</Text>}
+      {errors.name && (
+        <Text style={[typography.caption, { color: colors.danger, marginTop: spacing.xs }]}>
+          {errors.name}
+        </Text>
+      )}
 
-      <Text style={styles.label}>Email</Text>
+      <Text style={[typography.body, { color: colors.textSecondary, marginTop: spacing.md }]}>
+        Email
+      </Text>
       <TextInput
-        style={styles.input}
+        style={[
+          styles.input,
+          typography.body,
+          {
+            backgroundColor: colors.surfaceElevated,
+            color: colors.textPrimary,
+            borderRadius: radius.md,
+            paddingHorizontal: spacing.md,
+            paddingVertical: spacing.md,
+            borderColor: colors.border,
+          },
+        ]}
         value={email}
         onChangeText={setEmail}
         placeholder="you@example.com"
+        placeholderTextColor={colors.textMuted}
         autoCapitalize="none"
         keyboardType="email-address"
         autoCorrect={false}
       />
-      {errors.email && <Text style={styles.error}>{errors.email}</Text>}
+      {errors.email && (
+        <Text style={[typography.caption, { color: colors.danger, marginTop: spacing.xs }]}>
+          {errors.email}
+        </Text>
+      )}
 
-      <Text style={styles.label}>Password</Text>
+      <Text style={[typography.body, { color: colors.textSecondary, marginTop: spacing.md }]}>
+        Password
+      </Text>
       <TextInput
-        style={styles.input}
+        style={[
+          styles.input,
+          typography.body,
+          {
+            backgroundColor: colors.surfaceElevated,
+            color: colors.textPrimary,
+            borderRadius: radius.md,
+            paddingHorizontal: spacing.md,
+            paddingVertical: spacing.md,
+            borderColor: colors.border,
+          },
+        ]}
         value={password}
         onChangeText={setPassword}
         placeholder="At least 6 characters"
+        placeholderTextColor={colors.textMuted}
         secureTextEntry
       />
-      {errors.password && <Text style={styles.error}>{errors.password}</Text>}
+      {errors.password && (
+        <Text style={[typography.caption, { color: colors.danger, marginTop: spacing.xs }]}>
+          {errors.password}
+        </Text>
+      )}
 
-      <Text style={styles.label}>Confirm password</Text>
+      <Text style={[typography.body, { color: colors.textSecondary, marginTop: spacing.md }]}>
+        Confirm password
+      </Text>
       <TextInput
-        style={styles.input}
+        style={[
+          styles.input,
+          typography.body,
+          {
+            backgroundColor: colors.surfaceElevated,
+            color: colors.textPrimary,
+            borderRadius: radius.md,
+            paddingHorizontal: spacing.md,
+            paddingVertical: spacing.md,
+            borderColor: colors.border,
+          },
+        ]}
         value={confirmPassword}
         onChangeText={setConfirmPassword}
         placeholder="Repeat your password"
+        placeholderTextColor={colors.textMuted}
         secureTextEntry
       />
       {errors.confirmPassword && (
-        <Text style={styles.error}>{errors.confirmPassword}</Text>
+        <Text style={[typography.caption, { color: colors.danger, marginTop: spacing.xs }]}>
+          {errors.confirmPassword}
+        </Text>
       )}
 
-      <Pressable style={styles.button} onPress={handleRegister}>
-        <Text style={styles.buttonText}>Sign up</Text>
-      </Pressable>
+      <PrimaryButton
+        label="Sign up"
+        onPress={handleRegister}
+        style={{ marginTop: spacing.xl }}
+      />
 
       <Pressable onPress={() => navigation.navigate('Login')}>
-        <Text style={styles.link}>Already have an account? Sign in</Text>
+        <Text
+          style={[
+            typography.body,
+            { color: colors.primary, textAlign: 'center', marginTop: spacing.lg },
+          ]}
+        >
+          Already have an account? Sign in
+        </Text>
       </Pressable>
     </View>
   );
@@ -115,49 +213,9 @@ export default function RegisterScreen({ navigation }: Props) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
-    gap: 8,
-    backgroundColor: '#121212',
     justifyContent: 'center',
   },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#F5F5F5',
-    marginBottom: 16,
-  },
-  label: {
-    color: '#B0B0B0',
-    marginTop: 12,
-  },
   input: {
-    backgroundColor: '#1E1E1E',
-    color: '#F5F5F5',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
     borderWidth: 1,
-    borderColor: '#333333',
-  },
-  error: {
-    color: '#FF6B6B',
-    marginTop: 4,
-  },
-  button: {
-    backgroundColor: '#C8102E',
-    paddingVertical: 14,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: 24,
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-  link: {
-    color: '#C8102E',
-    textAlign: 'center',
-    marginTop: 16,
   },
 });

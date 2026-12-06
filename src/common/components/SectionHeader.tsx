@@ -8,10 +8,10 @@ interface SectionHeaderProps {
 }
 
 export function SectionHeader({ title, rightText }: SectionHeaderProps) {
-  const { colors, typography } = useTheme();
+  const { colors, typography, spacing } = useTheme();
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { marginBottom: spacing.sm }]}>
       <Text style={[typography.sectionHeader, { color: colors.textSecondary }]}>
         {title}
       </Text>
@@ -29,6 +29,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
   },
 });

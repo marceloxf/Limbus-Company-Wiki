@@ -1,17 +1,28 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { PrimaryButton } from '../../common/components/PrimaryButton';
 
 export function HomeScreen() {
-  const { colors, typography } = useTheme();
+  const { colors, typography, spacing } = useTheme();
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <Text style={[typography.screenTitle, { color: colors.textPrimary, marginBottom: 16 }]}>
-        Hello Manager ESQUIREEEE!!!!!!!!!!!.
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: colors.background, padding: spacing.lg },
+      ]}
+    >
+      <Text style={[typography.screenTitle, { color: colors.textPrimary }]}>
+        Home
       </Text>
-      <PrimaryButton label="testetestestestestestestse" onPress={() => {console.log('o botao pelo menos funciona hahahahhaha');}} />
+      <Text
+        style={[
+          typography.body,
+          { color: colors.textSecondary, marginTop: spacing.sm },
+        ]}
+      >
+        Welcome to Limbus Company Wiki.
+      </Text>
     </View>
   );
 }
@@ -20,6 +31,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    padding: 16,
   },
 });

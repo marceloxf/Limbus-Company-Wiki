@@ -1,31 +1,34 @@
-import React, {useState} from 'react'
-import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native'
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { RootStackParamList } from '../../../navigation/types';
-import { isValidEmail } from '../../common/utils/validation';
+import React, { useState } from "react";
+import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import type { RootStackParamList } from "../../../navigation/types";
+import { isValidEmail } from "../../common/utils/validation";
+import { useTheme } from "../../context/ThemeContext";
+import { PrimaryButton } from "../../common/components/PrimaryButton";
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Login'>;
+type Props = NativeStackScreenProps<RootStackParamList, "Login">;
 type Errors = {
-    email?: string;
-    password?: string;
+  email?: string;
+  password?: string;
 };
 
 export default function LoginScreen({ navigation }: Props) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const { colors, typography, spacing, radius } = useTheme();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Errors>({});
 
-function handleLogin() {
+  function handleLogin() {
     const nextErrors: Errors = {};
 
     if (!email.trim()) {
-      nextErrors.email = 'Email is required';
+      nextErrors.email = "Email is required";
     } else if (!isValidEmail(email)) {
-      nextErrors.email = 'Email format is invalid';
+      nextErrors.email = "Email format is invalid";
     }
 
     if (!password.trim()) {
-      nextErrors.password = 'Password is required';
+      nextErrors.password = "Password is required";
     }
 
     setErrors(nextErrors);
@@ -34,41 +37,126 @@ function handleLogin() {
       return;
     }
 
-    console.log('Login:', { email, password });
+    console.log("Login:", { email, password });
   }
 
-   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Login</Text>
+  return (
+    <View
+      style={[
+        styles.container,
+        {
+          backgroundColor: colors.background,
+          padding: spacing.xl,
+          gap: spacing.sm,
+        },
+      ]}
+    >
+      <Text
+        style={[
+          typography.screenTitle,
+          { color: colors.textPrimary, marginBottom: spacing.lg },
+        ]}
+      >
+        Login
+      </Text>
 
-      <Text style={styles.label}>Email</Text>
+      <Text
+        style={[
+          typography.body,
+          { color: colors.textSecondary, marginTop: spacing.md },
+        ]}
+      >
+        Email
+      </Text>
       <TextInput
-        style={styles.input}
+        style={[
+          styles.input,
+          typography.body,
+          {
+            backgroundColor: colors.surfaceElevated,
+            color: colors.textPrimary,
+            borderRadius: radius.md,
+            paddingHorizontal: spacing.md,
+            paddingVertical: spacing.md,
+            borderColor: colors.border,
+          },
+        ]}
         value={email}
         onChangeText={setEmail}
         placeholder="you@example.com"
+        placeholderTextColor={colors.textMuted}
         autoCapitalize="none"
         keyboardType="email-address"
         autoCorrect={false}
       />
-      {errors.email && <Text style={styles.error}>{errors.email}</Text>}
+      {errors.email && (
+        <Text
+          style={[
+            typography.caption,
+            { color: colors.danger, marginTop: spacing.xs },
+          ]}
+        >
+          {errors.email}
+        </Text>
+      )}
 
-      <Text style={styles.label}>Password</Text>
+      <Text
+        style={[
+          typography.body,
+          { color: colors.textSecondary, marginTop: spacing.md },
+        ]}
+      >
+        Password
+      </Text>
       <TextInput
-        style={styles.input}
+        style={[
+          styles.input,
+          typography.body,
+          {
+            backgroundColor: colors.surfaceElevated,
+            color: colors.textPrimary,
+            borderRadius: radius.md,
+            paddingHorizontal: spacing.md,
+            paddingVertical: spacing.md,
+            borderColor: colors.border,
+          },
+        ]}
         value={password}
         onChangeText={setPassword}
         placeholder="Your password"
+        placeholderTextColor={colors.textMuted}
         secureTextEntry
       />
-      {errors.password && <Text style={styles.error}>{errors.password}</Text>}
+      {errors.password && (
+        <Text
+          style={[
+            typography.caption,
+            { color: colors.danger, marginTop: spacing.xs },
+          ]}
+        >
+          {errors.password}
+        </Text>
+      )}
 
-      <Pressable style={styles.button} onPress={handleLogin}>
-        <Text style={styles.buttonText}>Sign in</Text>
-      </Pressable>
+      <PrimaryButton
+        label="Sign in"
+        onPress={handleLogin}
+        style={{ marginTop: spacing.xl }}
+      />
 
-      <Pressable onPress={() => navigation.navigate('Register')}>
-        <Text style={styles.link}>Create account</Text>
+      <Pressable onPress={() => navigation.navigate("Register")}>
+        <Text
+          style={[
+            typography.body,
+            {
+              color: colors.primary,
+              textAlign: "center",
+              marginTop: spacing.lg,
+            },
+          ]}
+        >
+          Create account
+        </Text>
       </Pressable>
     </View>
   );
@@ -77,49 +165,9 @@ function handleLogin() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 24,
-    gap: 8,
-    backgroundColor: '#121212',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#F5F5F5',
-    marginBottom: 16,
-  },
-  label: {
-    color: '#B0B0B0',
-    marginTop: 12,
+    justifyContent: "center",
   },
   input: {
-    backgroundColor: '#1E1E1E',
-    color: '#F5F5F5',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
     borderWidth: 1,
-    borderColor: '#333333',
-  },
-  error: {
-    color: '#FF6B6B',
-    marginTop: 4,
-  },
-  button: {
-    backgroundColor: '#C8102E',
-    paddingVertical: 14,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: 24,
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-  link: {
-    color: '#C8102E',
-    textAlign: 'center',
-    marginTop: 16,
   },
 });
