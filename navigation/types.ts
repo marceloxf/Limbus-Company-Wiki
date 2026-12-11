@@ -2,6 +2,7 @@ export type TabParamList = {
     Home: undefined;
     Database: undefined;
     Teambuilder: undefined;
+    Profile: undefined;
     Settings: undefined;
 }
 
