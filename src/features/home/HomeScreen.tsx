@@ -1,35 +1,31 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
+import { Card } from '../../common/components/Card';
+import { SectionHeader } from '../../common/components/SectionHeader';
+import { ScreenHeader } from '../../common/components/ScreenHeader';
 
 export function HomeScreen() {
   const { colors, typography, spacing } = useTheme();
 
   return (
-    <View
-      style={[
-        styles.container,
-        { backgroundColor: colors.background, padding: spacing.lg },
-      ]}
-    >
-      <Text style={[typography.screenTitle, { color: colors.textPrimary }]}>
-        Home
-      </Text>
-      <Text
-        style={[
-          typography.body,
-          { color: colors.textSecondary, marginTop: spacing.sm },
-        ]}
-      >
-        Welcome to Limbus Company Wiki.
-      </Text>
-    </View>
+    <View style={[styles.flex, { backgroundColor: colors.background }]}>
+          <ScreenHeader title="Home" />
+          <View style={[styles.center, { padding: spacing.lg }]}>
+            <Card>
+            </Card>
+          </View>
+        </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  flex: {
+    flex: 1,
+  },
+  center: {
     flex: 1,
     justifyContent: 'center',
+    alignItems: 'center',
   },
 });
