@@ -1,7 +1,12 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
+import { View, Text, TextInput, Pressable, StyleSheet, TouchableOpacity } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../../../navigation/types";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../../firebase";
+import { getErrorMessage } from "./errors";
+import { signInWithGoogle } from "./google";
 import { isValidEmail } from "../../common/utils/validation";
 import { useTheme } from "../../context/ThemeContext";
 import { PrimaryButton } from "../../common/components/PrimaryButton";
@@ -17,8 +22,22 @@ export default function LoginScreen({ navigation }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Errors>({});
+  const [error, setError] = useState<string | null>(null);
 
-  function handleLogin() {
+  async function handleGoogleLogin() {
+    setError(null);
+    try {
+      await signInWithGoogle();
+      if (auth.currentUser) {
+        navigation.reset({ index: 0, routes: [{ name: "MainTabs" }] });
+      }
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }
+
+  async function handleLogin() {
+    setError(null);
     const nextErrors: Errors = {};
 
     if (!email.trim()) {
@@ -37,7 +56,12 @@ export default function LoginScreen({ navigation }: Props) {
       return;
     }
 
-    console.log("Login:", { email, password });
+    try {
+      await signInWithEmailAndPassword(auth, email.trim(), password);
+      navigation.reset({ index: 0, routes: [{ name: "MainTabs" }] });
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
   }
 
   return (
@@ -138,11 +162,44 @@ export default function LoginScreen({ navigation }: Props) {
         </Text>
       )}
 
+      {error && (
+        <Text
+          style={[
+            typography.caption,
+            { color: colors.danger, marginTop: spacing.sm },
+          ]}
+        >
+          {error}
+        </Text>
+      )}
+
       <PrimaryButton
         label="Sign in"
         onPress={handleLogin}
         style={{ marginTop: spacing.xl }}
       />
+
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={handleGoogleLogin}
+        style={[
+          styles.googleButton,
+          {
+            backgroundColor: colors.surfaceElevated,
+            borderColor: colors.border,
+            borderRadius: radius.md,
+            paddingHorizontal: spacing.lg,
+            paddingVertical: spacing.md,
+            marginTop: spacing.md,
+            gap: spacing.sm,
+          },
+        ]}
+      >
+        <Ionicons name="logo-google" size={20} color={colors.textPrimary} />
+        <Text style={[typography.cardTitle, { color: colors.textPrimary }]}>
+          Sign in with Google
+        </Text>
+      </TouchableOpacity>
 
       <Pressable onPress={() => navigation.navigate("Register")}>
         <Text
@@ -168,6 +225,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   input: {
+    borderWidth: 1,
+  },
+  googleButton: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
     borderWidth: 1,
   },
 });
