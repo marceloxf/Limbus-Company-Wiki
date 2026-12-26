@@ -2,6 +2,13 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../../../navigation/types';
+import {
+  createUserWithEmailAndPassword,
+  signOut,
+  updateProfile,
+} from 'firebase/auth';
+import { auth } from '../../firebase';
+import { getErrorMessage } from './errors';
 import { isValidEmail } from '../../common/utils/validation';
 import { useTheme } from '../../context/ThemeContext';
 import { PrimaryButton } from '../../common/components/PrimaryButton';
@@ -21,8 +28,10 @@ export default function RegisterScreen({ navigation }: Props) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState<Errors>({});
+  const [error, setError] = useState<string | null>(null);
 
-  function handleRegister() {
+  async function handleRegister() {
+    setError(null);
     const nextErrors: Errors = {};
 
     if (!name.trim()) {
@@ -53,8 +62,20 @@ export default function RegisterScreen({ navigation }: Props) {
       return;
     }
 
-    console.log('Register:', { name, email, password });
-    navigation.navigate('Login');
+    try {
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email.trim(),
+        password
+      );
+      await updateProfile(userCredential.user, {
+        displayName: name.trim(),
+      });
+      await signOut(auth);
+      navigation.navigate('Login');
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
   }
 
   return (
@@ -187,6 +208,12 @@ export default function RegisterScreen({ navigation }: Props) {
       {errors.confirmPassword && (
         <Text style={[typography.caption, { color: colors.danger, marginTop: spacing.xs }]}>
           {errors.confirmPassword}
+        </Text>
+      )}
+
+      {error && (
+        <Text style={[typography.caption, { color: colors.danger, marginTop: spacing.sm }]}>
+          {error}
         </Text>
       )}
 
