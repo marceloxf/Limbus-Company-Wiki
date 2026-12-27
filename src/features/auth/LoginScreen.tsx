@@ -3,7 +3,10 @@ import { View, Text, TextInput, Pressable, StyleSheet, TouchableOpacity } from "
 import { Ionicons } from "@expo/vector-icons";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import type { RootStackParamList } from "../../../navigation/types";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import {
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+} from "firebase/auth";
 import { auth } from "../../firebase";
 import { getErrorMessage } from "./errors";
 import { signInWithGoogle } from "./google";
@@ -18,11 +21,37 @@ type Errors = {
 };
 
 export default function LoginScreen({ navigation }: Props) {
-  const { colors, typography, spacing, radius } = useTheme();
+  const { colors, typography, spacing, radius, t } = useTheme();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [error, setError] = useState<string | null>(null);
+  const [resetMessage, setResetMessage] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+
+  async function handleForgotPassword() {
+    setError(null);
+    setResetMessage(null);
+
+    if (!email.trim()) {
+      setError(t("login_reset_email_required"));
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setError(t("err_email_invalid"));
+      return;
+    }
+
+    // Ele diz que o email foi enviado mesmo que o email não tiver logado no sistema
+    // Depois precisamos de ver se deixamos assim ou se mandamos um erro por nao ter
+    // Email logado no sistema 👌👌😊😊 
+    try {
+      await sendPasswordResetEmail(auth, email.trim());
+      setResetMessage(t("login_reset_sent"));
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  }
 
   async function handleGoogleLogin() {
     setError(null);
@@ -41,13 +70,13 @@ export default function LoginScreen({ navigation }: Props) {
     const nextErrors: Errors = {};
 
     if (!email.trim()) {
-      nextErrors.email = "Email is required";
+      nextErrors.email = t("err_email_required");
     } else if (!isValidEmail(email)) {
-      nextErrors.email = "Email format is invalid";
+      nextErrors.email = t("err_email_invalid");
     }
 
     if (!password.trim()) {
-      nextErrors.password = "Password is required";
+      nextErrors.password = t("err_password_required");
     }
 
     setErrors(nextErrors);
@@ -81,7 +110,7 @@ export default function LoginScreen({ navigation }: Props) {
           { color: colors.textPrimary, marginBottom: spacing.lg },
         ]}
       >
-        Login
+        {t("login_title")}
       </Text>
 
       <Text
@@ -90,7 +119,7 @@ export default function LoginScreen({ navigation }: Props) {
           { color: colors.textSecondary, marginTop: spacing.md },
         ]}
       >
-        Email
+        {t("login_email")}
       </Text>
       <TextInput
         style={[
@@ -107,7 +136,7 @@ export default function LoginScreen({ navigation }: Props) {
         ]}
         value={email}
         onChangeText={setEmail}
-        placeholder="you@example.com"
+        placeholder={t("login_email_placeholder")}
         placeholderTextColor={colors.textMuted}
         autoCapitalize="none"
         keyboardType="email-address"
@@ -130,27 +159,44 @@ export default function LoginScreen({ navigation }: Props) {
           { color: colors.textSecondary, marginTop: spacing.md },
         ]}
       >
-        Password
+        {t("login_password")}
       </Text>
-      <TextInput
+      <View
         style={[
-          styles.input,
-          typography.body,
+          styles.passwordRow,
           {
             backgroundColor: colors.surfaceElevated,
-            color: colors.textPrimary,
+            borderColor: colors.border,
             borderRadius: radius.md,
             paddingHorizontal: spacing.md,
-            paddingVertical: spacing.md,
-            borderColor: colors.border,
+            gap: spacing.sm,
           },
         ]}
-        value={password}
-        onChangeText={setPassword}
-        placeholder="Your password"
-        placeholderTextColor={colors.textMuted}
-        secureTextEntry
-      />
+      >
+        <TextInput
+          style={[
+            typography.body,
+            styles.passwordInput,
+            {
+              color: colors.textPrimary,
+              paddingVertical: spacing.md,
+            },
+          ]}
+          value={password}
+          onChangeText={setPassword}
+          placeholder={t("login_password_placeholder")}
+          placeholderTextColor={colors.textMuted}
+          secureTextEntry={!showPassword}
+        />
+        <Pressable onPress={() =>
+          setShowPassword((prev) => !prev)}>
+          <Ionicons
+            name={showPassword ? "eye-off-outline" : "eye-outline"}
+            size={20}
+            color={colors.textMuted}
+          />
+        </Pressable>
+      </View>
       {errors.password && (
         <Text
           style={[
@@ -172,9 +218,26 @@ export default function LoginScreen({ navigation }: Props) {
           {error}
         </Text>
       )}
-
+      {resetMessage && (
+        <Text
+          style={[
+            typography.caption,
+            { color: colors.success, marginTop: spacing.sm },
+          ]}
+        >
+          {resetMessage}
+        </Text>
+      )}
+      <Pressable
+        onPress={handleForgotPassword}
+        style={{ alignSelf: "flex-end", marginTop: spacing.xs }}
+      >
+        <Text style={[typography.caption, { color: colors.primary }]}>
+          {t("login_forgot_password")}
+        </Text>
+      </Pressable>
       <PrimaryButton
-        label="Sign in"
+        label={t("login_submit")}
         onPress={handleLogin}
         style={{ marginTop: spacing.xl }}
       />
@@ -197,7 +260,7 @@ export default function LoginScreen({ navigation }: Props) {
       >
         <Ionicons name="logo-google" size={20} color={colors.textPrimary} />
         <Text style={[typography.cardTitle, { color: colors.textPrimary }]}>
-          Sign in with Google
+          {t("login_google")}
         </Text>
       </TouchableOpacity>
 
@@ -212,7 +275,7 @@ export default function LoginScreen({ navigation }: Props) {
             },
           ]}
         >
-          Create account
+          {t("login_create_account")}
         </Text>
       </Pressable>
     </View>
@@ -232,5 +295,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
+  },
+  passwordRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+  },
+  passwordInput: {
+    flex: 1,
   },
 });
