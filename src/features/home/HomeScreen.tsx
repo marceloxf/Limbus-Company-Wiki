@@ -7,11 +7,18 @@ import { signOutUser } from '../auth/google';
 import { Card } from '../../common/components/Card';
 import { PrimaryButton } from '../../common/components/PrimaryButton';
 import { ScreenHeader } from '../../common/components/ScreenHeader';
+import {
+  fetchSteamPlayerCount,
+  getNextMaintenanceDate,
+  formatCountdown,
+} from './homeHelpers';
+import { Ionicons } from '@expo/vector-icons';
 
 export function HomeScreen() {
   const [user, setUser] = useState<User | null>(auth.currentUser);
   const { colors, typography, spacing } = useTheme();
-
+  const [playerCount, setPlayerCount] = useState<number | null>(null);
+  const [countdown, setCountdown] = useState<string>('--:--:--');
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -19,10 +26,22 @@ export function HomeScreen() {
     return unsubscribe;
   }, []);
 
+  useEffect(() => {
+    fetchSteamPlayerCount().then((count) => setPlayerCount(count));
+
+    const target = getNextMaintenanceDate();
+    const updateTimer = () => setCountdown(formatCountdown(target));
+    updateTimer();
+
+    const interval = setInterval(updateTimer, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+
   return (
     <View style={[styles.flex, { backgroundColor: colors.background }]}>
       <ScreenHeader title="Home" />
-      <View style={[styles.center, { padding: spacing.lg }]}>
+      <View style={[styles.content, { padding: spacing.lg }]}>
         <Card style={{ gap: spacing.md, width: '100%' }}>
           {user && (
             <>
@@ -48,10 +67,38 @@ export function HomeScreen() {
                   Provavelmente depois vamos trocar isto para por no perfil ou wtv*/}
               <PrimaryButton label="Sign out" onPress={signOutUser} />
             </>
+
+
           )}
         </Card>
-      </View>
-    </View>
+        <View style={[styles.row, { gap: spacing.md }]}>
+          <Card style={[styles.halfCard, { gap: spacing.xs }]}>
+            <View style={styles.labelRow}>
+              {/* estes icones são o que tão no figma, se quiserem mudar podem à vontade */}
+              <Ionicons name="pulse-outline" size={16} color="#C93A3A" />
+              <Text style={[typography.caption, { color: colors.textSecondary }]}>
+                Steam Players
+              </Text>
+            </View>
+            <Text style={[typography.cardTitle, { color: colors.textPrimary }]}>
+              {playerCount !== null ? playerCount.toLocaleString('en-US') : '---'}
+            </Text>
+          </Card>
+
+          <Card style={[styles.halfCard, { gap: spacing.xs }]}>
+            <View style={styles.labelRow}>
+              <Ionicons name="timer-outline" size={16} color="#F2B705" />
+              <Text style={[typography.caption, { color: colors.textSecondary }]}>
+                Maintenance In
+              </Text>
+            </View>
+            <Text style={[typography.cardTitle, { color: colors.textPrimary }]}>
+              {countdown}
+            </Text>
+          </Card>
+        </View>
+      </View >
+    </View >
   );
 }
 
@@ -59,10 +106,15 @@ const styles = StyleSheet.create({
   flex: {
     flex: 1,
   },
-  center: {
+  content: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+  },
+  row: {
+    flexDirection: 'row',
+    width: '100%',
+  },
+  halfCard: {
+    flex: 1,
   },
   avatar: {
     width: 80,
@@ -70,5 +122,10 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     borderWidth: 1,
     alignSelf: 'center',
+  },
+  labelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
   },
 });
