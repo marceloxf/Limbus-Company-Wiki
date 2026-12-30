@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, Switch, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import type { RootStackParamList } from '../../../navigation/types';
+import { auth } from '../../firebase';
+import { signOutUser } from '../auth/google';
 import { useTheme } from '../../context/ThemeContext';
 import { ScreenHeader } from '../../common/components/ScreenHeader';
 import { SectionHeader } from '../../common/components/SectionHeader';
@@ -25,8 +28,19 @@ export default function SettingsScreen() {
     setFontScale,
     notificationsEnabled,
     setNotificationsEnabled,
+    alwaysShowSinLabels,
+    setAlwaysShowSinLabels,
     t,
   } = useTheme();
+
+  const [user, setUser] = useState<User | null>(auth.currentUser);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+    return unsubscribe;
+  }, []);
 
   const fontOptions: { key: FontScale; label: string }[] = [
     { key: 'small', label: t('settings_font_small') },
@@ -133,6 +147,22 @@ export default function SettingsScreen() {
         </View>
 
         <View>
+          <SectionHeader title={t('settings_section_accessibility')} />
+          <Card>
+            <View style={styles.row}>
+              <Text style={[typography.body, { color: colors.textPrimary }]}>
+                {t('settings_sin_labels')}
+              </Text>
+              <Switch
+                value={alwaysShowSinLabels}
+                onValueChange={setAlwaysShowSinLabels}
+                trackColor={{ true: colors.primary, false: colors.surfaceHighlight }}
+              />
+            </View>
+          </Card>
+        </View>
+
+        <View>
           <SectionHeader title={t('settings_section_notifications')} />
           <Card>
             <View style={styles.row}>
@@ -150,10 +180,18 @@ export default function SettingsScreen() {
 
         <View>
           <SectionHeader title={t('settings_section_account')} />
-          <PrimaryButton
-            label={t('settings_go_login')}
-            onPress={() => navigation.navigate('Login')}
-          />
+          {user ? (
+            <PrimaryButton
+              label={t('settings_logout')}
+              onPress={signOutUser}
+              style={{ backgroundColor: colors.danger }}
+            />
+          ) : (
+            <PrimaryButton
+              label={t('settings_go_login')}
+              onPress={() => navigation.navigate('Login')}
+            />
+          )}
         </View>
       </ScrollView>
     </View>
