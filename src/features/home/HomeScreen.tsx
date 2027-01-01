@@ -26,41 +26,44 @@ import {
   formatCountdown,
   getNextMaintenanceDate,
 } from './homeHelpers';
+import type { TranslationKey } from '../../i18n';
 
 const HERO_BANNER = require('../../assets/home-banner.webp');
 
 // os slides do carrossel (o primeiro fiz igualzinho ao figma)
 // ainda falta as traduções mas eu tou TÃO FARTO DISTO (se quiserem fazer)
+
+//marcelo comes to the rescue(not realy)😊
 const DOSSIER_SLIDES: {
   id: string;
-  tag: string;
-  title: string;
-  subtitle: string;
-  cta: string;
+  tagKey: TranslationKey;
+  titleKey: TranslationKey;
+  subtitleKey: TranslationKey;
+  ctaKey: TranslationKey;
   tab: keyof TabParamList;
 }[] = [
     {
       id: 'city',
-      tag: ' DOSSIER / 01',
-      title: 'THE CITY\nNEVER SLEEPS.',
-      subtitle: 'New routes. Familiar nightmares.',
-      cta: 'Explore catalog',
+      tagKey: 'home_slide1_tag',
+      titleKey: 'home_slide1_title',
+      subtitleKey: 'home_slide1_subtitle',
+      ctaKey: 'home_slide1_cta',
       tab: 'Database',
     },
     {
       id: 'team',
-      tag: 'OPERATIONS / 02',
-      title: 'BUILD YOUR\nSQUAD.',
-      subtitle: 'Pick 6 Sinners and check Sin resonance.',
-      cta: 'Open teambuilder',
+      tagKey: 'home_slide2_tag',
+      titleKey: 'home_slide2_title',
+      subtitleKey: 'home_slide2_subtitle',
+      ctaKey: 'home_slide2_cta',
       tab: 'Teambuilder',
     },
     {
       id: 'profile',
-      tag: 'DOSSIER / 03',
-      title: 'TRACK YOUR\nCOLLECTION.',
-      subtitle: 'See your saved teams and favorites.',
-      cta: 'Open profile',
+      tagKey: 'home_slide3_tag',
+      titleKey: 'home_slide3_title',
+      subtitleKey: 'home_slide3_subtitle',
+      ctaKey: 'home_slide3_cta',
       tab: 'Profile',
     },
   ];
@@ -69,7 +72,7 @@ export function HomeScreen() {
   const { width } = useWindowDimensions();
   const stackNav = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const tabNav = useNavigation<BottomTabNavigationProp<TabParamList>>();
-  const { colors, typography, spacing, radius, t } = useTheme();
+  const { colors, typography, spacing, radius, language, t } = useTheme();
 
   const [user, setUser] = useState<User | null>(auth.currentUser);
   const [playerCount, setPlayerCount] = useState<number | null>(null);
@@ -166,19 +169,19 @@ export function HomeScreen() {
           >
             <View style={[styles.bannerOverlay, { padding: spacing.md }]}>
               <Text style={[typography.caption, { color: colors.accentGold, fontWeight: '700' }]}>
-                {currentSlide.tag}
+                {t(currentSlide.tagKey)}
               </Text>
 
-              <Text style={styles.bannerTitle}>{currentSlide.title}</Text>
+              <Text style={styles.bannerTitle}>{t(currentSlide.titleKey)}</Text>
 
-              <Text style={styles.bannerSub}>{currentSlide.subtitle}</Text>
+              <Text style={styles.bannerSub}>{t(currentSlide.subtitleKey)}</Text>
 
               <View style={styles.bannerBottomRow}>
                 <Pressable
                   onPress={() => tabNav.navigate(currentSlide.tab)}
                   style={styles.bannerCta}
                 >
-                  <Text style={styles.bannerCtaText}>{currentSlide.cta}</Text>
+                  <Text style={styles.bannerCtaText}>{t(currentSlide.ctaKey)}</Text>
                   <Ionicons name="arrow-forward" size={14} color={colors.primary} />
                 </Pressable>
 
@@ -212,25 +215,25 @@ export function HomeScreen() {
               ))}
             </View>
             <Text style={[typography.caption, { color: colors.textMuted }]}>
-              PREVIEW DATA
+              {t('home_preview_data')}
             </Text>
           </View>
         </View>
 
         {/* Steam e o timer de manutenção */}
         <View>
-          <SectionHeader title="CITY TELEMETRY" />
+          <SectionHeader title={t('home_section_telemetry')} />
           <View style={[styles.row, { gap: spacing.sm }]}>
             <Card style={[styles.flex, { gap: spacing.xs }]}>
               <View style={styles.labelRow}>
                 {/* estes icones são o que tão no figma, se quiserem mudar estão à vontade */}
                 <Ionicons name="pulse-outline" size={15} color={colors.primary} />
                 <Text style={[typography.caption, { color: colors.textSecondary }]}>
-                  STEAM PLAYERS
+                  {t('home_steam_players')}
                 </Text>
               </View>
               <Text style={[typography.cardTitle, styles.metricValue, { color: colors.textPrimary }]}>
-                {playerCount !== null ? playerCount.toLocaleString('en-US') : '---'}
+                {playerCount !== null ? playerCount.toLocaleString(language === 'pt' ? 'pt-PT' : 'en-US') : '---'}
               </Text>
             </Card>
 
@@ -238,7 +241,7 @@ export function HomeScreen() {
               <View style={styles.labelRow}>
                 <Ionicons name="timer-outline" size={15} color={colors.accentGold} />
                 <Text style={[typography.caption, { color: colors.textSecondary }]}>
-                  MAINTENANCE IN
+                  {t('home_maintenance_in')}
                 </Text>
               </View>
               <Text style={[typography.cardTitle, styles.metricValue, { color: colors.accentGold }]}>
@@ -250,7 +253,7 @@ export function HomeScreen() {
 
         {/* Parte das operações (teambuilder, catalog e perfil*/}
         <View>
-          <SectionHeader title="OPERATIONS" />
+          <SectionHeader title={t('home_section_operations')} />
           <View style={[styles.row, { gap: spacing.sm }]}>
             <Pressable
               onPress={() => tabNav.navigate('Teambuilder')}
@@ -308,7 +311,7 @@ export function HomeScreen() {
         {/* Isto é onde aparece o personagem (precisamos mudar isto no futuro) */}
         {featured && (
           <View>
-            <SectionHeader title="RESUME YOUR DOSSIER" />
+            <SectionHeader title={t('home_section_dossier')} />
             <Pressable onPress={() => stackNav.navigate('IDDetails', { id: featured.id })}>
               <Card style={[styles.dossierCard, { gap: spacing.md }]}>
                 <Image
@@ -337,7 +340,7 @@ export function HomeScreen() {
                     {featured.name}
                   </Text>
                   <Text style={[typography.caption, { color: colors.sins[featured.mainSin] }]}>
-                    {featured.mainSin + ' / ' + featured.mainDamage}
+                    {t(`sin_${featured.mainSin}`) + ' / ' + t(`damage_${featured.mainDamage}`)}
                   </Text>
                 </View>
               </Card>
@@ -351,10 +354,10 @@ export function HomeScreen() {
             <Ionicons name="document-text-outline" size={18} color={colors.textSecondary} />
             <View style={styles.flex}>
               <Text style={[typography.body, { color: colors.textPrimary, fontWeight: '700' }]}>
-                From the library
+                {t('home_library_title')}
               </Text>
               <Text style={[typography.caption, { color: colors.textMuted }]}>
-                Browse Identities and E.G.O tiers.
+                {t('home_library_subtitle')}
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
