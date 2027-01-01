@@ -90,7 +90,7 @@ export default function RegisterScreen({ navigation }: Props) {
       await signOut(auth);
       navigation.navigate('Login');
     } catch (err) {
-      setError(getErrorMessage(err));
+      setError(getErrorMessage(err, t));
     }
   }
 

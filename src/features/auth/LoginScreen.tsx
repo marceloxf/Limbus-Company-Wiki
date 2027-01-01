@@ -49,7 +49,7 @@ export default function LoginScreen({ navigation }: Props) {
       await sendPasswordResetEmail(auth, email.trim());
       setResetMessage(t("login_reset_sent"));
     } catch (err) {
-      setError(getErrorMessage(err));
+      setError(getErrorMessage(err, t));
     }
   }
 
@@ -61,7 +61,7 @@ export default function LoginScreen({ navigation }: Props) {
         navigation.reset({ index: 0, routes: [{ name: "MainTabs" }] });
       }
     } catch (err) {
-      setError(getErrorMessage(err));
+      setError(getErrorMessage(err, t));
     }
   }
 
@@ -89,7 +89,7 @@ export default function LoginScreen({ navigation }: Props) {
       await signInWithEmailAndPassword(auth, email.trim(), password);
       navigation.reset({ index: 0, routes: [{ name: "MainTabs" }] });
     } catch (err) {
-      setError(getErrorMessage(err));
+      setError(getErrorMessage(err, t));
     }
   }
 

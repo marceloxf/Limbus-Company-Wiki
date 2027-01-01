@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { darkColors, lightColors, AppColors } from '../theme/colors';
 import { createTypography, FontScale } from '../theme/typography';
 import { spacing, radius, Spacing, Radius } from '../theme/spacing';
-import { Language, TranslationKey, translations } from '../i18n/translations';
+import { Language, TranslationKey, translations } from '../i18n';
 
 const PREFERENCES_KEY = '@limbus_gallery:preferences';
 

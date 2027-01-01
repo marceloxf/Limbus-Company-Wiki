@@ -1,0 +1,110 @@
+import type { TranslationKey } from './pt';
+
+export const en: Record<TranslationKey, string> = {
+  // Tabs
+  tab_home: 'Home',
+  tab_database: 'Database',
+  tab_builder: 'Builder',
+  tab_profile: 'Profile',
+  tab_settings: 'Settings',
+
+  // Cabeçalho
+  header_subtitle: 'GREAT LIMBUS LIBRARY',
+  header_manager: 'MANAGER',
+  header_coming_soon: 'Coming soon',
+
+  // Home
+  home_title: 'COMMAND DECK',
+  home_welcome: 'Welcome back, Manager.',
+  home_subtitle: 'Choose your next operation from the menu below.',
+  home_slide1_tag: 'DOSSIER / 01',
+  home_slide1_title: 'THE CITY\nNEVER SLEEPS.',
+  home_slide1_subtitle: 'New routes. Familiar nightmares.',
+  home_slide1_cta: 'Explore catalog',
+  home_slide2_tag: 'OPERATIONS / 02',
+  home_slide2_title: 'BUILD YOUR\nSQUAD.',
+  home_slide2_subtitle: 'Pick 6 Sinners and check Sin resonance.',
+  home_slide2_cta: 'Open teambuilder',
+  home_slide3_tag: 'DOSSIER / 03',
+  home_slide3_title: 'TRACK YOUR\nCOLLECTION.',
+  home_slide3_subtitle: 'See your saved teams and favorites.',
+  home_slide3_cta: 'Open profile',
+  home_preview_data: 'PREVIEW DATA',
+  home_section_telemetry: 'CITY TELEMETRY',
+  home_steam_players: 'STEAM PLAYERS',
+  home_maintenance_in: 'MAINTENANCE IN',
+  home_section_operations: 'OPERATIONS',
+  home_section_dossier: 'RESUME YOUR DOSSIER',
+  home_library_title: 'From the library',
+  home_library_subtitle: 'Browse Identities and E.G.O tiers.',
+
+  // Settings
+  settings_title: 'SETTINGS',
+  settings_section_display: 'DISPLAY & LANGUAGE',
+  settings_language: 'Language',
+  settings_language_note:
+    'Skill and passive descriptions remain in English (official game language).',
+  settings_dark_mode: 'Dark mode',
+  settings_font_size: 'Text size',
+  settings_font_small: 'Small',
+  settings_font_normal: 'Normal',
+  settings_font_large: 'Large',
+  settings_section_notifications: 'NOTIFICATIONS',
+  settings_notifications: 'Maintenance reminders',
+  settings_section_account: 'ACCOUNT',
+  settings_go_login: 'Sign in / Create account',
+  settings_section_accessibility: 'ACCESSIBILITY',
+  settings_sin_labels: 'Always show Sin labels',
+  settings_logout: 'Log out',
+
+  // Auth
+  login_title: 'LOG IN',
+  login_email: 'Email',
+  login_password: 'Password',
+  login_submit: 'Sign in',
+  login_create_account: 'Create account',
+  login_google: 'Sign in with Google',
+  login_forgot_password: 'Forgot password?',
+  login_reset_sent:
+    'If an account exists for this email, a password reset link has been sent.',
+  login_reset_email_required: 'Enter your email first to reset your password.',
+  login_email_placeholder: 'you@example.com',
+  login_password_placeholder: 'Your password',
+  register_title: 'REGISTER',
+  register_name: 'Manager name',
+  register_confirm_password: 'Confirm password',
+  register_terms: 'I agree to the app terms of use',
+  register_submit: 'Create account',
+  register_has_account: 'Already have an account? Sign in',
+
+  // Validação
+  err_name_required: 'Name is required',
+  err_email_required: 'Email is required',
+  err_email_invalid: 'Email format is invalid',
+  err_password_required: 'Password is required',
+  err_password_short: 'At least 6 characters',
+  err_confirm_required: 'Please confirm your password',
+  err_confirm_mismatch: 'Passwords do not match',
+  err_terms_required: 'You must accept the terms to continue',
+
+  // Erros Firebase Auth
+  err_auth_unexpected: 'An unexpected error occurred.',
+  err_auth_invalid_email: 'The email is invalid.',
+  err_auth_invalid_credential: 'Incorrect email or password.',
+  err_auth_email_in_use: 'This email is already in use.',
+  err_auth_weak_password: 'Password should be at least 6 characters.',
+  err_auth_missing_password: 'Please enter a password.',
+  err_auth_network: 'Network error. Please check your connection and try again.',
+
+  // Filtros do jogo
+  damage_slash: 'Slash',
+  damage_pierce: 'Pierce',
+  damage_blunt: 'Blunt',
+  sin_wrath: 'Wrath',
+  sin_lust: 'Lust',
+  sin_sloth: 'Sloth',
+  sin_gluttony: 'Gluttony',
+  sin_gloom: 'Gloom',
+  sin_pride: 'Pride',
+  sin_envy: 'Envy',
+};

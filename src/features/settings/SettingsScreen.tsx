@@ -108,6 +108,10 @@ export default function SettingsScreen() {
               </View>
             </View>
 
+            <Text style={[typography.caption, { color: colors.textMuted }]}>
+              {t('settings_language_note')}
+            </Text>
+
             <View style={styles.row}>
               <Text style={[typography.body, { color: colors.textPrimary }]}>
                 {t('settings_font_size')}
